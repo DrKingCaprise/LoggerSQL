@@ -1,0 +1,13 @@
+-- SQL logger Datei
+
+Create or replace table logger (
+    id              bigint generated always as identity (cycle), -- cycle geht am ende der Datensätz
+    loglevel        char(10) DEFAULT 'INFO',  -- Default setzt hier "info" als standard wert und nic
+    text            varchar(2000),
+    extref          varchar(200),
+    program         varchar(300),
+    chgtime         timestamp for each row on update as row change timestamp
+                    not null,
+    job             varchar(28) generated always as (qsys2.job_name),
+    primary key     (id)
+);
